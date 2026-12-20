@@ -126,6 +126,7 @@ keep only the keys you change. Environment variables override the file. Restart 
 | `ollama.env` | | flash attention, q8_0 KV cache, 64K context | Environment for the `ollama serve` the queue starts |
 | `ollama.unloadBeforeRender` | | `true` | Unload Ollama's models before a render job |
 | `comfyUrl` | `GPUQ_COMFY_URL` | `http://127.0.0.1:8188` | ComfyUI to free before coding jobs; `false` turns this off |
+| `bootBanner` | | `GPU-Q BIOS v4.20 ...` | First line of the queue page's boot-sequence header, e.g. your PC and GPU name (decoration only) |
 | `hangMinutes` | | `3` | No output from opencode in this time = hung start: kill it and retry once |
 | `limits.opencode` | | 30 min (max 240), 8 GB RAM (max 64) | Default and maximum time limit and RAM cap for coding jobs |
 | `limits.render` | | 60 min (max 720), 16 GB RAM (max 64) | The same for render jobs |

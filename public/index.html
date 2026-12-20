@@ -65,17 +65,27 @@
       }
       box.innerHTML = html;
     }
-    var total = lines.reduce(function (s, l) { return s + l[0].length + l[1].length; }, 0);
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var seen = false;
     try { seen = sessionStorage.getItem('gpuq-booted') === '1'; sessionStorage.setItem('gpuq-booted', '1'); } catch (e) {}
-    if (reduced || seen) { render(total); return; }
-    var pos = 0;
-    var timer = setInterval(function () {
-      pos += 3;
-      render(pos);
-      if (pos >= total) clearInterval(timer);
-    }, 16);
+    var started = false;
+    function start() {
+      if (started) return;
+      started = true;
+      var total = lines.reduce(function (s, l) { return s + l[0].length + l[1].length; }, 0);
+      if (reduced || seen) { render(total); return; }
+      var pos = 0;
+      var timer = setInterval(function () {
+        pos += 3;
+        render(pos);
+        if (pos >= total) clearInterval(timer);
+      }, 16);
+    }
+    // First line comes from the bootBanner setting (config.json); the default stays if the server is slow.
+    fetch('/api/health').then(function (r) { return r.json(); }).then(function (h) {
+      if (!started && h && h.boot_banner) lines[0][0] = String(h.boot_banner);
+    }).catch(function () {}).then(start);
+    setTimeout(start, 800);
   })();
   </script>
   <script src="/app.js"></script>

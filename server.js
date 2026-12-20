@@ -378,7 +378,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && p === '/api/health') {
       const cur = worker.currentId() ? getJob(worker.currentId()) : null;
       return send(res, 200, { ok: true, pid: process.pid, paused: getSetting('paused', false), running: worker.currentId(),
-        now: cur ? `#${cur.id} ${cur.title}` : 'idle', queued: queued().length });
+        now: cur ? `#${cur.id} ${cur.title}` : 'idle', queued: queued().length, boot_banner: config.bootBanner });
     }
     if (req.method === 'GET' && p === '/api/jobs') return send(res, 200, listJobs(Number(url.searchParams.get('recent') || 30)));
     if (req.method === 'POST' && p === '/api/jobs') return send(res, 201, submit(await readBody(req), req));

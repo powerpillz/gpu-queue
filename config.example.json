@@ -16,6 +16,7 @@
       "OLLAMA_CONTEXT_LENGTH": "65536"
     }
   },
+  "bootBanner": "GPU-Q BIOS v4.20  (C) 1996 GPU Queue Systems",
   "comfyUrl": "http://127.0.0.1:8188",
   "hangMinutes": 3,
   "limits": {

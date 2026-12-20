@@ -46,6 +46,9 @@ module.exports = {
   // Set to "" or false in config.json to turn this off.
   comfyUrl: file.comfyUrl === false || file.comfyUrl === '' ? null : pick(env.GPUQ_COMFY_URL, file.comfyUrl, 'http://127.0.0.1:8188'),
 
+  // First line of the queue page's boot-sequence header (decoration only), e.g. your GPU's name.
+  bootBanner: String(pick(file.bootBanner, 'GPU-Q BIOS v4.20  (C) 1996 GPU Queue Systems')).slice(0, 120),
+
   // No output at all from opencode within this many minutes = hung start: kill and retry once.
   hangMinutes: Number(pick(file.hangMinutes, 3)),
 
