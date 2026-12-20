@@ -1,0 +1,18 @@
+{
+  "_about": "Copy to render-commands.json to turn on render jobs. A render job is [exe, allowed interpreter flags..., script.py, args...]. The exe must be one of the programs below (exact path), the script a .py file inside that program's script_roots, and the job's working folder (project_dir) inside cwd_roots. Interpreter flags are limited to -I -s -S -u -B -E, so -c and -m are refused. Render jobs are only accepted from this machine (127.0.0.1), never through a proxy. Without this file, render jobs are refused and opencode jobs work as normal.",
+  "cwd_roots": ["C:\\ai\\projects"],
+  "programs": [
+    {
+      "name": "comfyui-python",
+      "exe": "C:\\ai\\ComfyUI_windows_portable\\python_embeded\\python.exe",
+      "script_roots": ["C:\\ai\\scripts"],
+      "for": "Scripts that queue ComfyUI workflows (images, video, music)"
+    },
+    {
+      "name": "tts-python",
+      "exe": "C:\\ai\\tts-env\\Scripts\\python.exe",
+      "script_roots": ["C:\\ai\\scripts"],
+      "for": "Text-to-speech and Whisper transcription scripts"
+    }
+  ]
+}

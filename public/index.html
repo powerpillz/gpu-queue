@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020602">
+  <title>GPU Queue</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="error-bar" class="error-bar hidden" role="alert">
+    <span id="error-text"></span>
+    <button id="error-close" type="button" aria-label="Dismiss">x</button>
+  </div>
+
+  <div class="wrap">
+    <header class="header">
+      <div class="brand">
+        <pre class="boot" id="boot" aria-hidden="true"></pre>
+        <h1 aria-label="GPU Queue"><span class="prompt">C:\&gt;</span> GPU_QUEUE.EXE<span class="cursor" aria-hidden="true"></span></h1>
+      </div>
+      <div class="pause-control" id="pause-control"></div>
+    </header>
+
+    <section class="section" id="running-section">
+      <h2>Running<span class="h2-close">]</span></h2>
+      <div id="running"></div>
+    </section>
+
+    <section class="section">
+      <h2>Queue<span class="h2-close">]</span></h2>
+      <div id="queue"></div>
+    </section>
+
+    <section class="section">
+      <h2>Recent<span class="h2-close">]</span></h2>
+      <div id="recent"></div>
+    </section>
+  </div>
+
+  <script>
+  // Boot-sequence header (decoration only). Types once per browser tab,
+  // then shows instantly; no typing when reduced motion is preferred.
+  (function () {
+    var box = document.getElementById('boot');
+    if (!box) return;
+    var lines = [
+      ['GPU-Q BIOS v4.20  (C) 1996 GPU Queue Systems', ''],
+      ['Mounting queue.db ......................... ', 'OK'],
+      ['Linking opencode + render workers ......... ', 'OK'],
+      ['Listening on ' + location.host + ' ', 'READY'],
+    ];
+    function render(upto) {
+      var html = '';
+      for (var i = 0; i < lines.length; i++) {
+        var full = lines[i][0] + lines[i][1];
+        var n = Math.max(0, Math.min(full.length, upto));
+        upto -= full.length;
+        if (n <= 0 && i > 0) break;
+        var text = full.slice(0, n);
+        var head = text.slice(0, lines[i][0].length);
+        var tail = text.slice(lines[i][0].length);
+        html += head.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) +
+          (tail ? '<span class="ok">' + tail + '</span>' : '') + (i < lines.length - 1 ? '\n' : '');
+      }
+      box.innerHTML = html;
+    }
+    var total = lines.reduce(function (s, l) { return s + l[0].length + l[1].length; }, 0);
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = false;
+    try { seen = sessionStorage.getItem('gpuq-booted') === '1'; sessionStorage.setItem('gpuq-booted', '1'); } catch (e) {}
+    if (reduced || seen) { render(total); return; }
+    var pos = 0;
+    var timer = setInterval(function () {
+      pos += 3;
+      render(pos);
+      if (pos >= total) clearInterval(timer);
+    }, 16);
+  })();
+  </script>
+  <script src="/app.js"></script>
+</body>
+</html>

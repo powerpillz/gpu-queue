@@ -1,0 +1,7 @@
+# Runtime data: queue database, logs, job worktrees
+data/
+node_modules/
+.tasks/
+# Your own settings (copy the *.example.json files)
+config.json
+render-commands.json

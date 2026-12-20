@@ -1,0 +1,17 @@
+{
+  "name": "gpu-queue",
+  "version": "1.0.0",
+  "description": "A one-at-a-time job queue for a local GPU on Windows: opencode coding jobs and allowlisted render scripts, with an MCP server for AI agents and a drag-to-reorder web page.",
+  "license": "MIT",
+  "author": "James Beamish",
+  "private": true,
+  "main": "server.js",
+  "engines": { "node": ">=24" },
+  "os": ["win32"],
+  "scripts": {
+    "start": "node server.js",
+    "mcp": "node mcp.js",
+    "test": "node --test"
+  },
+  "keywords": ["gpu", "queue", "mcp", "opencode", "ollama", "comfyui", "claude-code", "windows", "local-llm"]
+}

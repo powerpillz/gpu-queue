@@ -1,0 +1,25 @@
+{
+  "_about": "Copy to config.json and keep only what you change; every key is optional. Environment variables (GPUQ_PORT, GPUQ_DATA, GPUQ_RENDER_CONFIG, GPUQ_OPENCODE, GPUQ_OLLAMA, GPUQ_OLLAMA_URL, GPUQ_COMFY_URL) override this file. Restart the queue after a change.",
+  "port": 8089,
+  "dataDir": "data",
+  "renderConfig": "render-commands.json",
+  "opencodePath": null,
+  "defaultModel": null,
+  "ollama": {
+    "url": "http://127.0.0.1:11434",
+    "path": null,
+    "startIfDown": true,
+    "unloadBeforeRender": true,
+    "env": {
+      "OLLAMA_FLASH_ATTENTION": "1",
+      "OLLAMA_KV_CACHE_TYPE": "q8_0",
+      "OLLAMA_CONTEXT_LENGTH": "65536"
+    }
+  },
+  "comfyUrl": "http://127.0.0.1:8188",
+  "hangMinutes": 3,
+  "limits": {
+    "opencode": { "timeoutMin": 30, "maxTimeoutMin": 240, "memCapGb": 8, "maxMemCapGb": 64 },
+    "render": { "timeoutMin": 60, "maxTimeoutMin": 720, "memCapGb": 16, "maxMemCapGb": 64 }
+  }
+}
